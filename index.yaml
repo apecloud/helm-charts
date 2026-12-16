@@ -8708,6 +8708,15 @@ entries:
     version: 0.14.0-alpha.10
   - apiVersion: v2
     appVersion: 0.1.0
+    created: "2026-12-16T06:41:35.282707954Z"
+    description: Issues Pod-bound cluster keys to registered workloads
+    digest: fc9ea8c848ef7d193f4df7e15d8570788d47f9d4ae17a37e0a712c29eb91ebcc
+    name: credential-issuer
+    urls:
+    - https://github.com/apecloud/helm-charts/releases/download/credential-issuer-0.14.0-alpha.2/credential-issuer-0.14.0-alpha.2.tgz
+    version: 0.14.0-alpha.2
+  - apiVersion: v2
+    appVersion: 0.1.0
     created: "2026-12-09T02:45:52.758480452Z"
     description: Issues Pod-bound cluster keys to registered workloads
     digest: e394644de407100a575011dab793e22460157396e4aa88dfacd89b42dcede61e
@@ -13238,6 +13247,48 @@ entries:
     - https://github.com/apecloud/helm-charts/releases/download/gemini-0.14.0-alpha.2/gemini-0.14.0-alpha.2.tgz
     version: 0.14.0-alpha.2
   - apiVersion: v2
+    appVersion: 0.14.0-alpha.2
+    created: "2026-12-16T06:41:35.497184532Z"
+    dependencies:
+    - condition: cubetran.enabled
+      name: cubetran
+      repository: https://apecloud.github.io/helm-charts
+      version: 0.6.8
+    - condition: victoria-metrics-alert.enabled
+      name: victoria-metrics-alert
+      repository: file://../victoria-metrics-alert
+      version: 0.8.3-reload
+    - condition: servicemirror.enabled
+      name: servicemirror
+      repository: https://apecloud.github.io/helm-charts
+      version: 0.5.3
+    - alias: credentialIssuer
+      condition: credentialIssuer.enabled
+      name: credential-issuer
+      repository: file://../credential-issuer
+      version: 0.1.1
+    description: KubeBlocks Monitor Controller Operator
+    digest: 06a98e5aeaf83e7af701cbe7af8a7f75b4964263df78aa6e6ca5e7b7f40dc995
+    home: https://www.kubeblocks.io/
+    icon: https://kubeblocks.io/img/logo.png
+    keywords:
+    - kubernetes
+    - kubeblocks
+    - monitor
+    - oteld
+    - open telemetry
+    kubeVersion: '>=1.21.0-0'
+    maintainers:
+    - name: ApeCloud
+      url: https://github.com/apecloud/gemini/
+    name: gemini
+    sources:
+    - https://github.com/apecloud/gemini/
+    type: application
+    urls:
+    - https://github.com/apecloud/helm-charts/releases/download/gemini-0.14.0-alpha.2/gemini-0.14.0-alpha.2.tgz
+    version: 0.14.0-alpha.2
+  - apiVersion: v2
     appVersion: 0.14.0-alpha.1
     created: "2026-09-21T02:27:25.173330432Z"
     dependencies:
@@ -17283,6 +17334,35 @@ entries:
       version: 1.12.0
     description: A Helm chart for Kubernetes
     digest: dd4d4338f324fb2d2053cfe883109138532e0077332a4f35e8a3e739b4f5a086
+    home: https://www.kubeblocks.io/
+    icon: https://kubeblocks.io/img/logo.png
+    keywords:
+    - kubernetes
+    - kubeblocks
+    - monitor
+    - oteld
+    - open telemetry
+    kubeVersion: '>=1.21.0-0'
+    maintainers:
+    - name: ApeCloud
+      url: https://github.com/apecloud/gemini/
+    name: gemini-monitor
+    sources:
+    - https://github.com/apecloud/gemini/
+    type: application
+    urls:
+    - https://github.com/apecloud/helm-charts/releases/download/gemini-monitor-0.14.0-alpha.2/gemini-monitor-0.14.0-alpha.2.tgz
+    version: 0.14.0-alpha.2
+  - apiVersion: v2
+    appVersion: 0.9.0-alpha.0
+    created: "2026-12-16T06:41:35.6813294Z"
+    dependencies:
+    - condition: pyroscope.enabled
+      name: pyroscope
+      repository: https://grafana.github.io/helm-charts
+      version: 1.12.0
+    description: A Helm chart for Kubernetes
+    digest: 791f86a241acd8e1dd58fb765f39a4107e9f9b269983a8a5f0ced0d11b16494e
     home: https://www.kubeblocks.io/
     icon: https://kubeblocks.io/img/logo.png
     keywords:
@@ -69363,4 +69443,4 @@ entries:
     urls:
     - https://github.com/apecloud/helm-charts/releases/download/zookeeper-cluster-0.7.0/zookeeper-cluster-0.7.0.tgz
     version: 0.7.0
-generated: "2026-12-16T02:24:59.118579531Z"
+generated: "2026-12-16T06:41:35.686660107Z"
